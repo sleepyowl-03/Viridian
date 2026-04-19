@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cb7ijmwpbfke2"]
+
+[ext_resource type="PackedScene" uid="uid://detjll4fnen7i" path="res://scenes/bugs/hatecrime_bug.tscn" id="7_360a5"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="Hate-crime Bug" parent="." instance=ExtResource("7_360a5")]
+position = Vector2(-110, -12)

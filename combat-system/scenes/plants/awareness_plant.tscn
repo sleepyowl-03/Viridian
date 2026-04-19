@@ -1,0 +1,72 @@
+[gd_scene load_steps=10 format=3 uid="uid://d1rkccn5dtjn5"]
+
+[ext_resource type="Script" path="res://scripts/awareness_plant.gd" id="1_7sqj2"]
+[ext_resource type="Texture2D" uid="uid://u2x6fyhl8a4t" path="res://assets/plants/awareness_idle[1].png" id="2_myiae"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oyrrx"]
+size = Vector2(18, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52tnb"]
+atlas = ExtResource("2_myiae")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nj82g"]
+atlas = ExtResource("2_myiae")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t71n4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52tnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nj82g")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r2y23"]
+radius = 80.0999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8mq5"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6f65w"]
+bg_color = Color(0, 0.726747, 0.149157, 1)
+
+[node name="Awareness Plant" type="CharacterBody2D" groups=["plants"]]
+script = ExtResource("1_7sqj2")
+damage = 60
+target_group = "bugs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["plants"]]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_oyrrx")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." groups=["plants"]]
+position = Vector2(1, 5.96046e-08)
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_t71n4")
+autoplay = "default"
+frame_progress = 0.68433
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_r2y23")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -13.0
+offset_top = 20.0
+offset_right = 14.0
+offset_bottom = 23.0
+theme_override_styles/background = SubResource("StyleBoxFlat_f8mq5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6f65w")
+step = 1.0
+show_percentage = false
+
+[connection signal="body_shape_entered" from="Area2D" to="." method="_on_area_2d_body_shape_entered"]
+[connection signal="body_shape_exited" from="Area2D" to="." method="_on_area_2d_body_shape_exited"]

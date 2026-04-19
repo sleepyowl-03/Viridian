@@ -1,0 +1,79 @@
+[gd_scene load_steps=12 format=3 uid="uid://cp3f0ll35bq83"]
+
+[ext_resource type="Script" path="res://scripts/defence_plant.gd" id="1_xbgsd"]
+[ext_resource type="Texture2D" uid="uid://b2o2uwuil83hh" path="res://assets/plants/defence_idle.png" id="2_t7nft"]
+[ext_resource type="Script" path="res://scenes/plants/sprite_2d.gd" id="3_44cd4"]
+[ext_resource type="Texture2D" uid="uid://btodkivb1o4h8" path="res://assets/plants/plants range.png" id="3_jt3hi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oyrrx"]
+size = Vector2(31, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64mdu"]
+atlas = ExtResource("2_t7nft")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsdtj"]
+atlas = ExtResource("2_t7nft")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t71n4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64mdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsdtj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iwa6c"]
+radius = 80.0999
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8mq5"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6f65w"]
+bg_color = Color(0, 0.726747, 0.149157, 1)
+
+[node name="Defence Plant" type="CharacterBody2D" groups=["plants"]]
+script = ExtResource("1_xbgsd")
+damage = 25
+target_group = "bugs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["plants"]]
+position = Vector2(2.5, 1)
+shape = SubResource("RectangleShape2D_oyrrx")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." groups=["plants"]]
+position = Vector2(1, 5.96046e-08)
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_t71n4")
+autoplay = "default"
+frame_progress = 0.804317
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_iwa6c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+scale = Vector2(0.0277778, 0.0277778)
+texture = ExtResource("3_jt3hi")
+script = ExtResource("3_44cd4")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -13.0
+offset_top = 20.0
+offset_right = 14.0
+offset_bottom = 23.0
+theme_override_styles/background = SubResource("StyleBoxFlat_f8mq5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6f65w")
+step = 1.0
+show_percentage = false
+
+[connection signal="body_shape_entered" from="Area2D" to="." method="_on_area_2d_body_shape_entered"]
+[connection signal="body_shape_exited" from="Area2D" to="." method="_on_area_2d_body_shape_exited"]
